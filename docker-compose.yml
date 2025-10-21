@@ -1,0 +1,38 @@
+version: "3.9"
+
+services:
+    backend:
+        build: ./backend-challenge
+        container_name: backend-challenge
+        ports:
+            - "3000:3000"
+        volumes:
+            - ./backend-challenge:/app
+            - /app/node_modules
+        depends_on:
+            - shared-types
+        environment:
+            - NODE_ENV=development
+
+    frontend:
+        build: ./frontend-challenge
+        container_name: frontend-challenge
+        ports:
+            - "5173:5173"
+        volumes:
+            - ./frontend-challenge:/app
+            - /app/node_modules
+        depends_on:
+            - backend
+            - shared-types
+        environment:
+            - NODE_ENV=development
+            - VITE_API_URL=http://backend:3000
+        command: npm run dev
+
+    shared-types:
+        build: ./shared-types
+        container_name: shared-types
+        volumes:
+            - ./shared-types:/app
+            - /app/node_modules
